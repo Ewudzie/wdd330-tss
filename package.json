@@ -1,0 +1,22 @@
+{
+  "name": "wdd330-tss",
+  "version": "1.0.0",
+  "description": "Techy Solutions and Services (TSS) - WDD330 final project web application",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build --emptyOutDir",
+    "preview": "vite preview",
+    "lint": "eslint src/js",
+    "format": "prettier --ignore-path ./.gitignore --write \"./**/*.{html,json,js,mjs,css}\""
+  },
+  "author": "Edwin Kobina Ewudzie",
+  "license": "ISC",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^8.10.0",
+    "eslint-plugin-import": "^2.29.1",
+    "prettier": "^3.2.5",
+    "vite": "^5.4.7"
+  }
+}

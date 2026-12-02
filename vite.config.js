@@ -1,0 +1,16 @@
+import { resolve } from "path";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  root: "src/",
+
+  build: {
+    outDir: "../dist",
+    rollupOptions: {
+      input: {
+        // Add each new page here so it is included in the build
+        main: resolve(__dirname, "src/index.html"),
+      },
+    },
+  },
+});
