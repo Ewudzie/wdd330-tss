@@ -3,10 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Techy Solutions and Services (TSS): networking, CCTV installation, computer repair and office electronics for homes, schools, churches and businesses."
+    />
     <title>Techy Solutions and Services | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
     <script src="./js/main.js" type="module"></script>
   </head>
+
   <body>
-    <h1>Techy Solutions and Services</h1>
+    <header class="site-header">
+      <a href="/index.html" class="logo">TSS</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/services/index.html">Services</a></li>
+          <li><a href="/supplies/index.html">Supplies</a></li>
+          <li><a href="/quote/index.html">Request a Quote</a></li>
+          <li><a href="/signup/index.html">Sign up</a></li>
+          <li><a href="/cart/index.html">Cart</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Your one-stop IT partner</h1>
+        <p>
+          Networking, CCTV security and office electronics for homes, schools,
+          churches and businesses.
+        </p>
+        <a href="/quote/index.html" class="button">Request a Quote</a>
+      </section>
+
+      <section class="services">
+        <h2>Our Services</h2>
+        <ul class="service-list">
+          <!-- main.js fills this list from json/services.json -->
+        </ul>
+      </section>
+
+      <section class="news">
+        <h2>Latest IT News</h2>
+        <ul class="news-list">
+          <!-- filled from the Hacker News API -->
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Techy Solutions and Services</p>
+    </footer>
   </body>
 </html>
