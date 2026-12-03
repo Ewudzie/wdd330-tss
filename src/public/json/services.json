@@ -1,0 +1,26 @@
+[
+  {
+    "id": "networking",
+    "name": "Networking",
+    "icon": "🌐",
+    "description": "Design and installation of wired and Wi-Fi networks for homes, schools, churches and offices."
+  },
+  {
+    "id": "cctv",
+    "name": "CCTV Installation",
+    "icon": "📹",
+    "description": "Security camera systems with remote viewing, so you can monitor your property from your phone."
+  },
+  {
+    "id": "repair",
+    "name": "Computer Repair",
+    "icon": "🛠️",
+    "description": "Diagnosis, repair and servicing of desktops and laptops, including upgrades and virus removal."
+  },
+  {
+    "id": "supplies",
+    "name": "Office Supplies",
+    "icon": "💻",
+    "description": "Laptops, phones and printers for individuals and organizations, delivered and set up."
+  }
+]
