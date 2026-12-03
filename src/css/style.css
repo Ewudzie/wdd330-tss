@@ -202,3 +202,54 @@ section h2 {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* Supplies page */
+.supply-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.supply-controls select {
+  padding: 0.4rem;
+  font: inherit;
+}
+
+.product-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 1rem;
+  border-top: 4px solid var(--accent);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.product-card__brand {
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+
+.product-card__title {
+  font-size: 1.05rem;
+  margin: 0.25rem 0;
+}
+
+.product-card__price {
+  color: var(--accent);
+  font-weight: 700;
+}
