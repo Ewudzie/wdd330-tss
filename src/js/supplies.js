@@ -11,13 +11,21 @@ const sortSelect = document.querySelector("#sort");
 // Products currently shown, kept so sorting doesn't need another fetch
 let currentProducts = [];
 
-// Builds the HTML for one product card
+// Builds the HTML for one product card, with a discount badge if on sale
 function productCardTemplate(product) {
+  const discount = Math.round(product.discountPercentage ?? 0);
+  const salePrice = product.price * (1 - discount / 100);
+
+  const badge = discount > 0 ? `<span class="badge">-${discount}% OFF</span>` : "";
+  const oldPrice =
+    discount > 0 ? `<s class="product-card__old-price">$${product.price.toFixed(2)}</s>` : "";
+
   return `<li class="product-card">
+    ${badge}
     <img src="${product.thumbnail}" alt="${product.title}" loading="lazy" width="200" height="200" />
     <p class="product-card__brand">${product.brand ?? ""}</p>
     <h2 class="product-card__title">${product.title}</h2>
-    <p class="product-card__price">$${product.price.toFixed(2)}</p>
+    <p class="product-card__price">${oldPrice} $${salePrice.toFixed(2)}</p>
   </li>`;
 }
 // Returns a sorted copy of the products based on the Sort dropdown

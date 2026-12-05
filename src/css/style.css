@@ -230,6 +230,7 @@ section h2 {
   border-radius: 8px;
   padding: 1rem;
   border-top: 4px solid var(--accent);
+  position:relative;
 }
 
 .product-card img {
@@ -252,4 +253,42 @@ section h2 {
 .product-card__price {
   color: var(--accent);
   font-weight: 700;
+}
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-heading, "Montserrat", sans-serif);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Gentle pulse to draw attention to discounts */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Turn the animation off for users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    animation: none;
+  }
+}
+
+.product-card__old-price {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 0.25rem;
 }
