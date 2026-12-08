@@ -1,6 +1,8 @@
 // main.js - entry script for the home page (index.html)
-import { getJSON, renderListWithTemplate } from "./utils.mjs";
+import { getJSON, renderListWithTemplate, loadHeaderFooter } from "./utils.mjs";
 import NewsService from "./NewsService.mjs";
+
+loadHeaderFooter();
 
 // HTML for one service card
 function serviceCardTemplate(service) {

@@ -11,6 +11,7 @@ export default defineConfig({
         // Add each new page here so it is included in the build
         main: resolve(__dirname, "src/index.html"),
         supplies: resolve(__dirname, "src/supplies/index.html"),
+        cart: resolve(__dirname, "src/cart/index.html"),
       },
     },
   },
