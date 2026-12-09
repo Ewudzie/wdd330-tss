@@ -15,6 +15,7 @@ const productList = document.querySelector(".product-list");
 
 const categorySelect = document.querySelector("#category");
 const sortSelect = document.querySelector("#sort");
+const brandSelect = document.querySelector("#brand");
 
 // Products currently shown, kept so sorting doesn't need another fetch
 let currentProducts = [];
@@ -49,6 +50,32 @@ function sortProducts(products, sortBy) {
   return sorted;
 }
 
+// Rebuilds the Brand dropdown from the brands in the loaded products
+function updateBrandOptions(products) {
+  const brands = [
+    ...new Set(products.map((p) => p.brand).filter(Boolean)),
+  ].sort();
+  brandSelect.innerHTML =
+    `<option value="all">All brands</option>` +
+    brands
+      .map((brand) => `<option value="${brand}">${brand}</option>`)
+      .join("");
+}
+
+// Shows the loaded products, filtered by brand and sorted
+function renderProducts() {
+  const brand = brandSelect.value;
+  const filtered =
+    brand === "all"
+      ? currentProducts
+      : currentProducts.filter((p) => p.brand === brand);
+  renderListWithTemplate(
+    productCardTemplate,
+    productList,
+    sortProducts(filtered, sortSelect.value),
+  );
+}
+
 // One listener on the list handles every card's button (event delegation)
 productList.addEventListener("click", (event) => {
   const button = event.target.closest(".add-to-cart");
@@ -74,11 +101,8 @@ async function loadProducts(category) {
   productList.innerHTML = "<li>Loading products...</li>";
   try {
     currentProducts = await service.getProductsByCategory(category);
-    renderListWithTemplate(
-      productCardTemplate,
-      productList,
-      sortProducts(currentProducts, sortSelect.value),
-    );
+    updateBrandOptions(currentProducts);
+    renderProducts();
   } catch {
     productList.innerHTML = "<li>Sorry, products could not be loaded.</li>";
   }
@@ -90,12 +114,9 @@ categorySelect.addEventListener("change", () => {
 });
 
 // Changing the sort only reorders what is already loaded
-sortSelect.addEventListener("change", () => {
-  renderListWithTemplate(
-    productCardTemplate,
-    productList,
-    sortProducts(currentProducts, sortSelect.value),
-  );
-});
+sortSelect.addEventListener("change", renderProducts);
+
+// Changing the brand only filters what is already loaded
+brandSelect.addEventListener("change", renderProducts);
 
 loadProducts(categorySelect.value);
