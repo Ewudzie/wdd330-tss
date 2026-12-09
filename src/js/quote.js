@@ -44,6 +44,17 @@ const customMessages = {
 };
 
 const validator = new FormValidator(form, customMessages);
+// Fills in the customer's details from their Sign up profile, if they have one
+function prefillFromProfile() {
+  const profile = JSON.parse(localStorage.getItem("tss-profile"));
+  if (!profile) return;
+
+  ["firstName", "lastName", "email", "phone"].forEach((name) => {
+    form.elements[name].value = profile[name] ?? "";
+  });
+}
+
+prefillFromProfile();
 
 // Saves the quote request to localStorage
 function saveQuote(quote) {
