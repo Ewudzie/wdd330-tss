@@ -388,3 +388,70 @@ section h2 {
   font-size: 1.25rem;
   font-weight: 800;
 }
+
+/* Quote page */
+.quote-form {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 520px;
+}
+
+.quote-form label {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  font: inherit;
+  padding: 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--muted);
+}
+
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus {
+  outline: 3px solid var(--teal);
+  outline-offset: 1px;
+}
+
+.quote-form [aria-invalid="true"] {
+  border: 2px solid #ff6b6b;
+}
+
+.field-error {
+  color: #ff9b9b;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.quote-form .button {
+  margin-top: 1rem;
+  justify-self: start;
+  cursor: pointer;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+}
+
+.quote-thanks {
+  background: var(--surface);
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 1.5rem;
+  animation: fade-in 0.5s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
