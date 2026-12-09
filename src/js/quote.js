@@ -1,5 +1,6 @@
 // Quote page: fills the service list and handles the quote form
 import { getJSON, loadHeaderFooter } from "./utils.mjs";
+import FormValidator from "./FormValidator.mjs";
 
 loadHeaderFooter();
 
@@ -42,29 +43,7 @@ const customMessages = {
   details: "Please describe your project in at least 10 characters.",
 };
 
-// Removes all error messages from a previous attempt
-function clearErrors() {
-  form.querySelectorAll(".field-error").forEach((error) => error.remove());
-  form.querySelectorAll("[aria-invalid]").forEach((field) => {
-    field.removeAttribute("aria-invalid");
-    field.removeAttribute("aria-describedby");
-  });
-}
-
-// Shows an error message under one field and links it for screen readers
-function showError(field) {
-  const message =
-    field.validity.valueMissing || !customMessages[field.name]
-      ? field.validationMessage
-      : customMessages[field.name];
-
-  field.setAttribute("aria-invalid", "true");
-  field.setAttribute("aria-describedby", `${field.id}-error`);
-  field.insertAdjacentHTML(
-    "afterend",
-    `<p class="field-error" id="${field.id}-error">${message}</p>`,
-  );
-}
+const validator = new FormValidator(form, customMessages);
 
 // Saves the quote request to localStorage
 function saveQuote(quote) {
@@ -85,16 +64,7 @@ function showThankYou(quote) {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  clearErrors();
-
-  if (!form.checkValidity()) {
-    const invalidFields = [...form.elements].filter(
-      (field) => field.willValidate && !field.validity.valid,
-    );
-    invalidFields.forEach(showError);
-    invalidFields[0].focus();
-    return;
-  }
+  if (!validator.validate()) return;
 
   // Turn the form into a plain object: { firstName: "...", email: "...", ... }
   const quote = Object.fromEntries(new FormData(form));
