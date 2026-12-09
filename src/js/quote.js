@@ -37,7 +37,8 @@ const form = document.querySelector("#quote-form");
 
 // Clearer messages than the browser defaults for some fields
 const customMessages = {
-  phone: "Enter a Ghana phone number like 024 123 4567.",
+  phone:
+    "Enter a phone number like 024 123 4567, or include your country code (e.g. +234 803 123 4567).",
   details: "Please describe your project in at least 10 characters.",
 };
 

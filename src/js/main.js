@@ -1,25 +1,10 @@
 // main.js - entry script for the home page (index.html)
-import { getJSON, renderListWithTemplate, loadHeaderFooter } from "./utils.mjs";
+import { renderListWithTemplate, loadHeaderFooter } from "./utils.mjs";
+import { loadServiceCards } from "./ServiceCards.mjs";
 import NewsService from "./NewsService.mjs";
 
 loadHeaderFooter();
-
-// HTML for one service card
-function serviceCardTemplate(service) {
-  return `<li class="service-card">
-    <span class="service-card__icon" aria-hidden="true">${service.icon}</span>
-    <h3>${service.name}</h3>
-    <p>${service.description}</p>
-  </li>`;
-}
-
-async function loadServices() {
-  const services = await getJSON("/json/services.json");
-  const list = document.querySelector(".service-list");
-  renderListWithTemplate(serviceCardTemplate, list, services);
-}
-
-loadServices();
+loadServiceCards(document.querySelector(".service-list"));
 
 // HTML for one news headline (works for both news sources)
 function newsItemTemplate(story) {

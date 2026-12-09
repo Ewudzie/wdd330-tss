@@ -455,3 +455,25 @@ section h2 {
     transform: translateY(0);
   }
 }
+
+/* Link at the bottom of each service card */
+.service-card__link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.service-card__link:hover {
+  color: var(--accent);
+}
+
+/* Text for screen readers only: hidden visually but still read aloud */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -13,6 +13,7 @@ export default defineConfig({
         supplies: resolve(__dirname, "src/supplies/index.html"),
         cart: resolve(__dirname, "src/cart/index.html"),
         quote: resolve(__dirname, "src/quote/index.html"),
+        services: resolve(__dirname, "src/services/index.html"),
       },
     },
   },
