@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Complete your Techy Solutions and Services order with Mobile Money or cash on delivery."
+    />
+    <title>Techy Solutions and Services | Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/checkout.js" type="module"></script>
+  </head>
+
+  <body>
+    <header id="main-header" class="site-header"></header>
+
+    <main>
+      <section class="checkout">
+        <h1>Checkout</h1>
+
+        <section class="order-summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Order summary</h2>
+          <dl>
+            <dt>Items</dt>
+            <dd id="summary-items">0</dd>
+            <dt>Subtotal</dt>
+            <dd>$<span id="summary-subtotal">0.00</span></dd>
+            <dt>Delivery</dt>
+            <dd id="summary-delivery">$0.00</dd>
+            <dt class="order-summary__total">Total</dt>
+            <dd class="order-summary__total">
+              $<span id="summary-total">0.00</span>
+            </dd>
+          </dl>
+          <p class="order-summary__note">
+            Free delivery on orders of $500 or more.
+          </p>
+        </section>
+        <form id="checkout-form" class="quote-form" novalidate>
+          <h2>Delivery details</h2>
+
+          <label for="first-name">First name</label>
+          <input
+            id="first-name"
+            name="firstName"
+            type="text"
+            autocomplete="given-name"
+            required
+          />
+
+          <label for="last-name">Last name</label>
+          <input
+            id="last-name"
+            name="lastName"
+            type="text"
+            autocomplete="family-name"
+            required
+          />
+
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+
+          <label for="phone">Phone</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            pattern="\+?[0-9][0-9 ]{7,15}"
+            placeholder="024 123 4567"
+            required
+          />
+
+          <label for="address">Delivery address</label>
+          <input
+            id="address"
+            name="address"
+            type="text"
+            autocomplete="street-address"
+            required
+          />
+
+          <label for="city">Town or city</label>
+          <input
+            id="city"
+            name="city"
+            type="text"
+            autocomplete="address-level2"
+            required
+          />
+
+          <label for="country">Country</label>
+          <select
+            id="country"
+            name="country"
+            autocomplete="country-name"
+            required
+          >
+            <option value="Ghana">Ghana</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+            <option value="Togo">Togo</option>
+            <option value="Benin">Benin</option>
+            <option value="Burkina Faso">Burkina Faso</option>
+            <option value="Senegal">Senegal</option>
+            <option value="Sierra Leone">Sierra Leone</option>
+            <option value="Liberia">Liberia</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <fieldset class="payment-options">
+            <legend>Payment method</legend>
+            <label class="checkbox-label">
+              <input type="radio" name="payment" value="momo" checked />
+              Mobile Money
+            </label>
+            <label class="checkbox-label">
+              <input type="radio" name="payment" value="cod" />
+              Cash on delivery
+            </label>
+          </fieldset>
+
+          <fieldset id="momo-fields" class="payment-options">
+            <legend>Mobile Money details</legend>
+            <label for="momo-network">Network</label>
+            <select id="momo-network" name="momoNetwork" required>
+              <option value="">Choose a network...</option>
+              <option value="MTN MoMo">MTN MoMo</option>
+              <option value="Telecel Cash">Telecel Cash</option>
+              <option value="AirtelTigo Money">AirtelTigo Money</option>
+            </select>
+
+            <label for="momo-number">Mobile Money number</label>
+            <input
+              id="momo-number"
+              name="momoNumber"
+              type="tel"
+              pattern="\+?[0-9][0-9 ]{7,15}"
+              placeholder="024 123 4567"
+              required
+            />
+          </fieldset>
+
+          <p class="order-summary__note">
+            Demo site: no real payment is taken.
+          </p>
+
+          <button type="submit" class="button">Place Order</button>
+        </form>
+      </section>
+    </main>
+
+    <footer id="main-footer" class="site-footer"></footer>
+  </body>
+</html>

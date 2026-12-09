@@ -58,3 +58,13 @@ export function updateCartCount() {
   badge.textContent = count;
   badge.classList.toggle("hide", count === 0);
 }
+
+// Fills a form's matching fields from the saved Sign up profile, if there is one
+export function prefillFromProfile(form) {
+  const profile = JSON.parse(localStorage.getItem("tss-profile"));
+  if (!profile) return;
+
+  ["firstName", "lastName", "email", "phone", "country"].forEach((name) => {
+    if (form.elements[name]) form.elements[name].value = profile[name] ?? "";
+  });
+}

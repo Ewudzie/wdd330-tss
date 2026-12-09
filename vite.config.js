@@ -15,6 +15,7 @@ export default defineConfig({
         quote: resolve(__dirname, "src/quote/index.html"),
         services: resolve(__dirname, "src/services/index.html"),
         signup: resolve(__dirname, "src/signup/index.html"),
+        checkout: resolve(__dirname, "src/checkout/index.html"),
       },
     },
   },
