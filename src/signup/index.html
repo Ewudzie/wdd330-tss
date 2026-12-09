@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create a free Techy Solutions and Services customer profile for faster quotes across Ghana and West Africa."
+    />
+    <title>Techy Solutions and Services | Sign up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/signup.js" type="module"></script>
+  </head>
+
+  <body>
+    <header id="main-header" class="site-header"></header>
+
+    <main>
+      <section class="signup">
+        <h1>Create your customer profile</h1>
+        <p>
+          Save your details once and we'll fill them in for you on every quote
+          request.
+        </p>
+
+        <form id="signup-form" class="quote-form" novalidate>
+          <label for="first-name">First name</label>
+          <input
+            id="first-name"
+            name="firstName"
+            type="text"
+            autocomplete="given-name"
+            required
+          />
+
+          <label for="last-name">Last name</label>
+          <input
+            id="last-name"
+            name="lastName"
+            type="text"
+            autocomplete="family-name"
+            required
+          />
+
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+
+          <label for="confirm-email">Confirm email</label>
+          <input
+            id="confirm-email"
+            name="confirmEmail"
+            type="email"
+            autocomplete="email"
+            required
+          />
+
+          <label for="phone">Phone</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="024 123 4567 or +234 803 123 4567"
+            pattern="\+?[0-9][0-9 ]{7,15}"
+            required
+          />
+
+          <label for="org-type">I am signing up for</label>
+          <select id="org-type" name="orgType" required>
+            <option value="">Choose one...</option>
+            <option value="home">My home</option>
+            <option value="school">A school</option>
+            <option value="church">A church</option>
+            <option value="business">A business</option>
+            <option value="other">Other organization</option>
+          </select>
+
+          <label for="country">Country</label>
+          <select
+            id="country"
+            name="country"
+            autocomplete="country-name"
+            required
+          >
+            <option value="Ghana">Ghana</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+            <option value="Togo">Togo</option>
+            <option value="Benin">Benin</option>
+            <option value="Burkina Faso">Burkina Faso</option>
+            <option value="Senegal">Senegal</option>
+            <option value="Sierra Leone">Sierra Leone</option>
+            <option value="Liberia">Liberia</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label class="checkbox-label">
+            <input type="checkbox" name="updates" />
+            Email me about discounts and new services
+          </label>
+
+          <button type="submit" class="button">Create Profile</button>
+        </form>
+      </section>
+    </main>
+
+    <footer id="main-footer" class="site-footer"></footer>
+  </body>
+</html>
