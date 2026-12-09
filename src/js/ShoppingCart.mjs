@@ -38,8 +38,7 @@ export default class ShoppingCart {
     const items = this.cart.getItems();
 
     if (items.length === 0) {
-      this.listElement.innerHTML =
-        '<li class="cart-empty">Your cart is empty. <a href="/supplies/index.html">Browse supplies</a></li>';
+      this.listElement.innerHTML = `<li class="cart-empty">Your cart is empty. <a href="/supplies/index.html">Browse supplies</a></li>`;
     } else {
       renderListWithTemplate(cartItemTemplate, this.listElement, items);
     }
