@@ -239,8 +239,11 @@ section h2 {
 }
 
 .product-card img {
+  display: block;
   width: 100%;
+  max-width: 200px;
   height: auto;
+  margin: 0 auto;
   background: #fff;
   border-radius: 4px;
 }
