@@ -544,3 +544,51 @@ section h2 {
   font-weight: 600;
   padding: 0 0.4rem;
 }
+
+/* ===== Motion ===== */
+
+/* Smooth hover effects */
+.button,
+.nav-list a,
+.service-card__link,
+.remove-item {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+}
+
+/* Cards lift slightly when hovered */
+.service-card,
+.product-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.service-card:hover,
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 35%);
+}
+
+/* Home page hero fades in when the page loads */
+.hero {
+  animation: fade-in 0.6s ease-out;
+}
+
+/* Turn off ALL motion for users who prefer less of it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
