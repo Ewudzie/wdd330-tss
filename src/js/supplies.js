@@ -20,10 +20,20 @@ const brandSelect = document.querySelector("#brand");
 // Products currently shown, kept so sorting doesn't need another fetch
 let currentProducts = [];
 
+// A product's discount as a whole number, e.g. 4.69 becomes 5
+function getDiscount(product) {
+  return Math.round(product.discountPercentage ?? 0);
+}
+
+// A product's price after its discount
+function getSalePrice(product) {
+  return product.price * (1 - getDiscount(product) / 100);
+}
+
 // Builds the HTML for one product card, with a discount badge if on sale
 function productCardTemplate(product) {
-  const discount = Math.round(product.discountPercentage ?? 0);
-  const salePrice = product.price * (1 - discount / 100);
+  const discount = getDiscount(product);
+  const salePrice = getSalePrice(product);
 
   const badge =
     discount > 0 ? `<span class="badge">-${discount}% OFF</span>` : "";
@@ -84,12 +94,11 @@ productList.addEventListener("click", (event) => {
   const product = currentProducts.find(
     (p) => p.id === Number(button.dataset.id),
   );
-  const discount = Math.round(product.discountPercentage ?? 0);
   cart.addItem({
     id: product.id,
     title: product.title,
     thumbnail: product.thumbnail,
-    price: product.price * (1 - discount / 100),
+    price: getSalePrice(product),
   });
 
   button.textContent = "Added ✓";
